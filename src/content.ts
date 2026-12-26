@@ -122,7 +122,7 @@ export const story: Chapter[] = [
     title: "Collecting voices so AI can learn Ethiopian languages",
     text: [
       "An AI model needs thousands of voices before it can follow a language. ELDCP is the platform Addis Ababa University uses to collect them in Amharic, Afaan Oromo and Somali.",
-      "Contributors open a personal link, read a sentence aloud and send it. I wrote most of the backend that takes in each recording, sends it for review and prepares the payment. It has received more than 100,000.",
+      "Contributors open a personal link, read a sentence aloud and send it. I wrote most of the backend that takes in each recording, sends it for review and prepares the payment. It has received more than 10,000.",
     ],
     project: "eldcp",
   },
@@ -198,7 +198,7 @@ export const jobs: Job[] = [
     place: "Addis Ababa",
     summary:
       "The NestJS and Bun backend of a national voice data platform in Amharic, Afaan Oromo and Somali, with automatic and human review of every recording.",
-    result: { figure: "100K+", label: "audio submissions collected" },
+    result: { figure: "10K+", label: "audio submissions collected" },
   },
   {
     org: "Certa Technologies",

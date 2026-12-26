@@ -52,6 +52,7 @@ export const profile = {
     { label: "Instagram", href: "https://www.instagram.com/eyoba_smax" },
   ],
   channel: "https://t.me/devwitheyob",
+  liveApps: { count: "16+", text: "live applications in production for companies and clients" },
 };
 
 export interface Chapter {

@@ -1,12 +1,22 @@
 import { PrismaPg } from "@prisma/adapter-pg";
-import { required } from "./env.js";
 import { PrismaClient } from "./generated/prisma/client.js";
 
-/*
- * `required` rather than a template literal: interpolating a missing variable
- * produced the connection string "undefined", which Postgres rejects much
- * later with an error that names neither the variable nor this file.
- */
-const adapter = new PrismaPg({ connectionString: required("DATABASE_URL") });
+let client: PrismaClient | undefined;
 
-export const prisma = new PrismaClient({ adapter });
+export const isDatabaseConfigured = () =>
+  Boolean(process.env["DATABASE_URL"]?.trim());
+
+/**
+ * Connects on first use, so the assistant and the home page still work when no
+ * database is configured. Only the routes that need one answer 503.
+ */
+export function database(): PrismaClient {
+  const connectionString = process.env["DATABASE_URL"]?.trim();
+  if (!connectionString) {
+    throw Object.assign(new Error("No database is connected."), {
+      statusCode: 503,
+    });
+  }
+  client ??= new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  return client;
+}

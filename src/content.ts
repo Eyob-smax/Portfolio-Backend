@@ -151,7 +151,7 @@ export const skills = [
 ];
 
 export const education = [
-  "BSc, Addis Ababa University",
+  "BSc in Computer Science, Addis Ababa University",
   "Software Engineering Program, ALX Africa",
   "Software Design and Engineering, Frontend Masters",
   "Mentor certificate, Google Developer Groups",

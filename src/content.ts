@@ -63,7 +63,7 @@ export interface Chapter {
     | "voice"
     | "graduates"
     | "voices"
-    | "recordings"
+    | "queue"
     | "career"
     | "crawler"
     | "viewing"
@@ -127,12 +127,13 @@ export const story: Chapter[] = [
     project: "eldcp",
   },
   {
-    id: "recordings",
-    title: "Is this recording real, and good enough to keep?",
+    id: "queue",
+    title: "A typo gave my project its name",
     text: [
-      "Software checks each recording before people review it. When the check was too strict, we rejected real contributors. When it was too loose, bad audio reached the training data.",
-      "There is no perfect setting, only a choice you can explain. Move the line and see.",
+      "Patients can lose hours waiting at a hospital. For a developer challenge I built AfriQueue. You join a clinic's queue from your phone, watch your place move, and leave home when your turn is close.",
+      "While making the designs I typed ArifQueue by mistake, and kept reading it as AfriQueue. Someone I was pitching it to had to tell me. I liked the new name, so I kept it.",
     ],
+    project: "arifqueue",
   },
   {
     id: "career",
@@ -604,17 +605,19 @@ export const projects: Project[] = [
   },
   {
     slug: "digital-menu",
-    title: "Digital menu",
-    summary: "A restaurant menu that opens without internet, and can take orders from the table.",
+    title: "Allen Coffee menu",
+    summary: "A digital menu for a small café. It opens without internet, and can take orders from the table.",
     details: [
       "The owner chooses between showing the menu and taking orders. Orders appear on a live staff screen and move from new to served.",
       "After one visit online, the menu keeps working with no connection.",
+      "The pictures and the demo show sample dishes from a made-up restaurant.",
     ],
-    group: "products",
+    group: "teams",
     tags: ["Next.js", "Drizzle", "PostgreSQL", "Better Auth", "Offline first"],
     images: ["digital-menu/phones"],
     source: "https://github.com/Eyob-smax/digital-menu",
     visit: "https://digital-menu-eight-phi.vercel.app/",
+    visitLabel: "Open the demo",
   },
   {
     slug: "business-manager",

@@ -1,4 +1,4 @@
-import { alongside, education, jobs, profile, projects, skills, story } from "./content.js";
+import { alongside, education, jobs, profile, projects, skills, story, strongest } from "./content.js";
 import { streamGeminiText } from "./gemini.js";
 
 export interface AiStreamChunk {
@@ -94,6 +94,7 @@ const context = {
     page: `/projects/${slug}`,
   })),
   skills,
+  strongestSkills: strongest,
   education,
   qualities,
   blogPosts,

@@ -249,26 +249,35 @@ export const alongside = [
 /** Grouped by how deep the experience goes, from the skill profile. */
 export const skills = [
   {
-    level: "Know in depth",
-    items: ["TypeScript", "Node.js", "NestJS", "REST API design", "Prisma", "Telegram bots and Mini Apps"],
-  },
-  {
-    level: "Use across many projects",
+    area: "Backend and APIs",
     items: [
-      "PostgreSQL", "Redis", "Bun", "Hono", "Express", "React", "Next.js", "TanStack",
-      "Tailwind CSS", "Drizzle", "MongoDB", "Supabase", "BullMQ", "WebSockets", "OAuth and RBAC",
-      "Docker", "Linux", "Nginx", "GitHub Actions", "Vitest", "LLM integration", "n8n",
+      "TypeScript", "Node.js", "NestJS", "REST API design", "Bun", "Hono", "Express", "Fastify", "WebSockets",
+      "OAuth and RBAC", "GraphQL", "tRPC", "Python", "FastAPI", "Go", "Java",
     ],
   },
   {
-    level: "Have worked with",
-    items: ["Go", "Python", "FastAPI", "Java", "GraphQL", "tRPC", "Fastify", "AWS", "MCP and AI agents", "RAG"],
+    area: "Data and queues",
+    items: ["Prisma", "PostgreSQL", "Redis", "Drizzle", "MongoDB", "Supabase", "BullMQ"],
+  },
+  {
+    area: "Frontend",
+    items: ["React", "Next.js", "TanStack", "Tailwind CSS"],
+  },
+  {
+    area: "AI, bots and automation",
+    items: ["Telegram bots and Mini Apps", "LLM integration", "RAG", "MCP and AI agents", "n8n"],
+  },
+  {
+    area: "Servers and testing",
+    items: ["Docker", "Linux", "Nginx", "GitHub Actions", "AWS", "Vitest"],
   },
 ];
 
+/** The skills above that Eyob knows in depth. */
+export const strongest = ["TypeScript", "Node.js", "NestJS", "REST API design", "Prisma", "Telegram bots and Mini Apps"];
+
 export const education = [
-  "BSc in Computer Science, Addis Ababa University",
-  "Software Engineering Program, ALX Africa",
+  "BSc in Information Systems, Addis Ababa University",
   "Software Design and Engineering, Frontend Masters",
   "Mentor certificate, Google Developer Groups",
 ];

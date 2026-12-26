@@ -1,4 +1,4 @@
-import { alongside, education, jobs, profile, projects, skills } from "./content.js";
+import { alongside, education, jobs, profile, projects, skills, story, strongest } from "./content.js";
 import { streamGeminiText } from "./gemini.js";
 
 export interface AiStreamChunk {
@@ -83,16 +83,18 @@ export const blogPosts = [
   },
 ];
 
-/** What the assistant may know: the site's own content, minus image paths. */
+/** The site's own content, minus image paths. The site shows no job dates, so neither does this. */
 const context = {
   profile,
-  jobs,
+  story: story.map(({ title, text }) => ({ title, text })),
+  jobs: jobs.map(({ period: _period, ...job }) => job),
   alongside,
   projects: projects.map(({ images: _images, slug, ...project }) => ({
     ...project,
     page: `/projects/${slug}`,
   })),
   skills,
+  strongestSkills: strongest,
   education,
   qualities,
   blogPosts,

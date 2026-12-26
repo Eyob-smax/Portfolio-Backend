@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import emailService from "./email.js";
-import { prisma } from "./database.js";
+import { database } from "./database.js";
 export interface CreateMessageDto {
   email?: string;
   name?: string;
@@ -49,7 +49,7 @@ export const MessageController = {
         return;
       }
 
-      const createdMessage = await prisma.message.create({
+      const createdMessage = await database().message.create({
         data: {
           email: email ?? "No email",
           message,
@@ -95,7 +95,7 @@ export const MessageController = {
     next: NextFunction
   ): Promise<void> {
     try {
-      const messages = await prisma.message.findMany({
+      const messages = await database().message.findMany({
         orderBy: { id: "desc" },
       });
 
@@ -113,7 +113,7 @@ export const MessageController = {
     try {
       const id = Number(req.params.id);
 
-      const message = await prisma.message.findUnique({
+      const message = await database().message.findUnique({
         where: { id },
       });
 
@@ -138,7 +138,7 @@ export const MessageController = {
     try {
       const id = Number(req.params.id);
 
-      const existingMessage = await prisma.message.findUnique({
+      const existingMessage = await database().message.findUnique({
         where: { id },
       });
 
@@ -149,7 +149,7 @@ export const MessageController = {
         return;
       }
 
-      const updatedMessage = await prisma.message.update({
+      const updatedMessage = await database().message.update({
         where: { id },
         data: req.body,
       });
@@ -168,7 +168,7 @@ export const MessageController = {
     try {
       const id = Number(req.params.id);
 
-      const existingMessage = await prisma.message.findUnique({
+      const existingMessage = await database().message.findUnique({
         where: { id },
       });
 
@@ -179,7 +179,7 @@ export const MessageController = {
         return;
       }
 
-      await prisma.message.delete({
+      await database().message.delete({
         where: { id },
       });
 

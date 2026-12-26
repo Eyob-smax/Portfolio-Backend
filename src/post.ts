@@ -1,4 +1,4 @@
-import { prisma } from "./database.js";
+import { database } from "./database.js";
 
 /**
  * Recent dev-journal posts, newest first, optionally narrowed to a topic.
@@ -9,7 +9,7 @@ import { prisma } from "./database.js";
  * tag" and drops every untagged post from the unfiltered listing.
  */
 export async function fetchPosts(max: number = 12, topic?: string) {
-  return prisma.post.findMany({
+  return database().post.findMany({
     take: max,
     orderBy: { date: "desc" },
     include: { PostTag: { include: { Tag: true } } },

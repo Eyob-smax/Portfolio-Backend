@@ -8,7 +8,9 @@ import express, {
 } from "express";
 import cors from "cors";
 import { streamAiResponse } from "./ai.js";
+import { isDatabaseConfigured } from "./database.js";
 import { aiModel } from "./gemini.js";
+import { homePage } from "./home.js";
 import { fetchPosts } from "./post.js";
 import { MessageController } from "./message.js";
 
@@ -17,19 +19,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get("/", async (_, res) => {
-  res.send(`
-    <h1>Eyob's Portfolio AI Chat</h1>
-    <p>Try: <a href="/ai/stream?topic=What%20are%20your%20main%20projects?">
-      /ai/stream?topic=What are your main projects?
-    </a></p>
-  `);
+app.get("/", (_req, res) => {
+  res.type("html").send(homePage);
 });
 
 /** Cheap liveness probe that also reports which model is configured. */
 app.get("/health", (_req, res) => {
   res.json({
     ok: true,
+    databaseConfigured: isDatabaseConfigured(),
     model: aiModel(),
     aiConfigured: Boolean(
       process.env["GOOGLE_AI_API_KEY"] || process.env["GEMINI_API_KEY"]

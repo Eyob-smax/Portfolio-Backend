@@ -40,6 +40,30 @@ Administrators oversee the entire platform: approving staff applications, managi
 ArifQueue is built to scale across multiple African countries (including Ethiopia, Kenya, Nigeria, Ghana, South Africa, Tanzania, and Uganda) with country/city-based filtering, secure role-based access control, privacy-first handling of sensitive health data, and multi-channel notifications (in-app and email).`,
   },
   {
+    title: "TechVibe Bot",
+    description:
+      "A Telegram bot that runs my developer community channel: it tags new posts, saves articles to the Dev Journal on this site, and suggests AI grammar fixes that I approve with one tap.",
+
+    class: ["telegram-bot", "backend", "automation"],
+    tags: [
+      "NestJS",
+      "TypeScript",
+      "Telegraf",
+      "Prisma",
+      "PostgreSQL",
+      "Google Gemini",
+    ],
+    source: "https://github.com/Eyob-smax/TechVibe_bot",
+    visit: "https://t.me/devwitheyob",
+    detailedDescription: `TechVibe Bot automates my Telegram developer community, @devwitheyob, and feeds the Dev Journal section of this portfolio.
+
+When I publish a post, the bot adds the channel's footer and tags without disturbing links, code blocks or other formatting. Posts tagged as articles are stored in PostgreSQL with their topics, and this site shows them in the Dev Journal.
+
+It also works as an editor. When I ask for it, the bot sends the post to Google Gemini, then messages me the corrected version with a "Post it" button, so nothing changes on the channel without my approval. In a private chat, it answers any topic with the latest news article about it.
+
+The bot is built with NestJS, Telegraf and Prisma, and runs as a systemd service that starts with the machine and recovers from network and database outages. Failures are reported to me on Telegram. An end-to-end test runs the real bot against a simulated Telegram server and a temporary database.`,
+  },
+  {
     title: "Parcel Tracking System",
     description:
       "United Parcel Service is a complete parcel management platform built for a client who needed a smart way to track and manage shipments. It allows users to create new parcels, monitor delivery progress, update shipment status, and view parcel details through a clean and responsive dashboard.",
